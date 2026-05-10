@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krist shop</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body x-data="shopPage()">
+  <div class="top-menu">
+    <div class="header-page flex h-full items-center justify-between">
+      <a href="#" class="logo-link">
+        <img src="assets/logo-dark.png" alt="Krist" class="h-[41px] w-[114px] object-contain">
+      </a>
+
+      <div class="hidden items-center gap-9 text-[14px] font-medium lg:flex">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop <span class="text-xs">v</span></a>
+        <a href="#story">Our Story</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+
+      <div class="hidden items-center gap-5 lg:flex">
+        <button class="little-icon" aria-label="Search"><img src="assets/icon-search.png" alt=""></button>
+        <button class="little-icon" aria-label="Wishlist"><img src="assets/icon-heart.png" alt=""></button>
+        <button class="little-icon relative text-[24px]" aria-label="Cart">
+          <img src="assets/icon-bag.png" alt="">
+          <b x-show="cart > 0" x-text="cart" class="cart-count"></b>
+        </button>
+        <button class="login-btn">Login</button>
+      </div>
+
+      <button class="block text-2xl lg:hidden" @click="menuOpen = !menuOpen" aria-label="Open menu">=</button>
+    </div>
+
+    <div x-cloak x-show="menuOpen" class="mobile-menu">
+      <a href="#home" @click="menuOpen = false">Home</a>
+      <a href="#shop" @click="menuOpen = false">Shop</a>
+      <a href="#story" @click="menuOpen = false">Our Story</a>
+      <a href="#blog" @click="menuOpen = false">Blog</a>
+      <a href="#contact" @click="menuOpen = false">Contact Us</a>
+    </div>
+  </div>
+
+  <div id="home" class="mx-auto max-w-[1088px] overflow-hidden bg-[#f3f3f3]">
+    <div class="relative min-h-[700px]">
+      <div class="best-word">BEST SELLER</div>
+
+      <div class="relative z-20 flex min-h-[700px] items-center justify-between gap-6 px-[95px] max-lg:px-10 max-md:min-h-[610px] max-md:flex-col max-md:items-start max-md:justify-center max-md:pt-12">
+        <div class="max-w-[460px] max-md:max-w-full">
+          <p class="mb-3 text-[31px] leading-tight max-sm:text-[25px]">Classic Exclusive</p>
+          <h1 class="mb-4 text-[48px] font-bold leading-tight tracking-tight max-sm:text-[36px]">Women's Collection</h1>
+          <p class="mb-9 text-[24px] font-medium leading-none max-sm:text-[19px]">UPTO 40% OFF</p>
+          <a href="#shop" class="black-btn">Shop Now <span>&rarr;</span></a>
+        </div>
+
+        <img src="assets/hero-woman.png" alt="Woman collection" class="absolute right-[66px] top-0 z-10 h-[700px] w-[485px] object-cover max-lg:right-0 max-lg:opacity-90 max-md:static max-md:mt-8 max-md:h-auto max-md:w-full max-md:max-w-[430px]">
+      </div>
+    </div>
+  </div>
+
+  <div id="shop" class="container-page pt-[82px]">
+    <div class="mb-9 flex items-center justify-between">
+      <h2 class="section-title">Shop by Categories</h2>
+      <div class="flex gap-4">
+        <button class="arrow-btn light-btn">&larr;</button>
+        <button class="arrow-btn dark-btn">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-6 max-md:grid-cols-2 max-sm:grid-cols-1">
+      <div class="category-card">
+        <img src="assets/cat-casual.png" alt="Casual Wear">
+        <div>Casual Wear</div>
+      </div>
+      <div class="category-card">
+        <img src="assets/cat-western.png" alt="Western Wear">
+        <div>Western Wear</div>
+      </div>
+      <div class="category-card">
+        <img src="assets/cat-ethnic.png" alt="Ethnic Wear">
+        <div>Ethnic Wear</div>
+      </div>
+      <div class="category-card">
+        <img src="assets/cat-kids.png" alt="Kids Wear">
+        <div>Kids Wear</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-page pt-[100px]">
+    <h2 class="section-title mb-[56px] text-center">Our Bestseller</h2>
+
+    <div class="grid grid-cols-4 gap-x-6 gap-y-[14px] max-md:grid-cols-2 max-sm:grid-cols-1">
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-shirt-black.png" alt="Black shirt">
+          <span>Add to Cart</span>
+        </button>
+        <b>Roadstar</b>
+        <p>Printed Cotton T-Shirt</p>
+        <p>$38.00 <s>$40.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-bag.png" alt="Bag">
+        </button>
+        <b>Allen Solly</b>
+        <p>Women Textured Handheld Bag</p>
+        <p>$80.00 <s>$100.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-shirt-grey.png" alt="Grey shirt">
+          <span>Add to Cart</span>
+        </button>
+        <b>Louis Philippe Sport</b>
+        <p>Polo Collar T-Shirt</p>
+        <p>$50.00 <s>$55.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-shoes.png" alt="Shoes">
+          <span>Add to Cart</span>
+        </button>
+        <b>Adidas</b>
+        <p>Men adi-dash Running Shoes</p>
+        <p>$60.00 <s>$75.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-dress-purple.png" alt="Purple dress">
+          <span>Add to Cart</span>
+        </button>
+        <b>Trendyol</b>
+        <p>Floral Embroidered Maxi Dress</p>
+        <p>$35.00 <s>$45.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-dress-kids.png" alt="Kids dress">
+          <span>Add to Cart</span>
+        </button>
+        <b>YK Disney</b>
+        <p>Girls Pink Moana Printed Dress</p>
+        <p>$80.00 <s>$100.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-shirt-blue.png" alt="Blue shirt">
+          <span>Add to Cart</span>
+        </button>
+        <b>US Polo</b>
+        <p>Tailored Cotton Casual Shirt</p>
+        <p>$40.00 <s>$50.00</s></p>
+      </div>
+
+      <div class="product-card">
+        <button class="product-photo" @click="addToCart()">
+          <img src="assets/prod-sandals.png" alt="Sandals">
+          <span>Add to Cart</span>
+        </button>
+        <b>Zyla</b>
+        <p>Women Sandals</p>
+        <p>$35.00 <s>$40.00</s></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-page grid grid-cols-[420px_438px] items-center gap-[42px] pt-[50px] max-lg:grid-cols-2 max-lg:gap-12 max-md:grid-cols-1">
+    <div>
+      <h2 class="section-title mb-5">Deals of the Month</h2>
+      <p class="mb-8 max-w-[460px] text-[14px] leading-[1.55]">
+        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
+        The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters
+      </p>
+
+      <div class="mb-9 flex flex-wrap gap-4">
+        <div class="time-box"><b>120</b><span>Days</span></div>
+        <div class="time-box"><b>18</b><span>Hours</span></div>
+        <div class="time-box"><b>15</b><span>Mins</span></div>
+        <div class="time-box"><b>10</b><span>Secs</span></div>
+      </div>
+
+      <a href="#shop" class="big-black-btn">View All Products <span>&rarr;</span></a>
+    </div>
+
+    <img src="assets/deal-model.png" alt="Deal model" class="h-[382px] w-full object-cover max-md:h-auto">
+  </div>
+
+  <div class="mt-[142px] bg-[#f8f8f9] pb-9 pt-16">
+    <div class="container-page">
+      <div class="mb-[42px] flex items-center justify-between">
+        <h2 class="section-title">What our Customer say's</h2>
+        <div class="flex gap-4">
+          <button class="arrow-btn bg-white">&larr;</button>
+          <button class="arrow-btn dark-btn">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 max-md:grid-cols-1">
+        <div class="review-card">
+          <div class="stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum.</p>
+          <div class="review-man">
+            <img src="assets/avatar-leslie.png" alt="Leslie">
+            <div><b>Leslie Alexander</b><span>Model</span></div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum.</p>
+          <div class="review-man">
+            <img src="assets/avatar-jacob.png" alt="Jacob">
+            <div><b>Jacob Jones</b><span>Co-Founder</span></div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum.</p>
+          <div class="review-man">
+            <img src="assets/avatar-jenny.png" alt="Jenny">
+            <div><b>Jenny Wilson</b><span>Fashion Designer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-page pt-[118px]">
+    <h2 class="section-title mb-[56px] text-center">Our Instagram Stories</h2>
+    <div class="grid grid-cols-4 gap-6 max-md:grid-cols-2 max-sm:grid-cols-1">
+      <img class="story-img" src="assets/insta-1.png" alt="Story one">
+      <img class="story-img" src="assets/insta-2.png" alt="Story two">
+      <img class="story-img" src="assets/insta-3.png" alt="Story three">
+      <img class="story-img" src="assets/insta-4.png" alt="Story four">
+    </div>
+  </div>
+
+  <div class="container-page grid grid-cols-4 gap-8 py-[68px] max-md:grid-cols-2 max-sm:grid-cols-1">
+    <div class="help-item">
+      <img class="mini-icon" src="assets/icon-ship.png" alt="">
+      <b>Free Shipping</b>
+      <p>Free shipping for order above $150</p>
+    </div>
+    <div class="help-item">
+      <img class="mini-icon" src="assets/icon-money.png" alt="">
+      <b>Money Guarantee</b>
+      <p>Within 30 days for an exchange</p>
+    </div>
+    <div class="help-item">
+      <img class="mini-icon" src="assets/icon-headphones.png" alt="">
+      <b>Online Support</b>
+      <p>24 hours a day, 7 days a week</p>
+    </div>
+    <div class="help-item">
+      <img class="mini-icon" src="assets/icon-card.png" alt="">
+      <b>Flexible Payment</b>
+      <p>Pay with multiple credit cards</p>
+    </div>
+  </div>
+
+  <div id="contact" class="footer">
+    <div class="container-page pt-[42px]">
+      <div class="grid grid-cols-[1.45fr_0.8fr_0.9fr_1.45fr] gap-10 pb-7 max-lg:grid-cols-2 max-sm:grid-cols-1">
+        <div>
+          <img src="assets/logo-light.png" alt="Krist" class="mb-6 h-[44px] w-[115px] object-contain">
+          <p class="foot-line"><img src="assets/icon-phone.png" alt="">(704) 555-0127</p>
+          <p class="foot-line"><img src="assets/icon-mail.png" alt="">krist@example.com</p>
+          <p class="foot-line"><img src="assets/icon-map.png" alt="">3891 Ranchview Dr. Richardson,<br>California 62639</p>
+        </div>
+
+        <div class="foot-list">
+          <b>Information</b>
+          <a href="#">My Account</a>
+          <a href="#">Login</a>
+          <a href="#">My Cart</a>
+          <a href="#">My Wishlist</a>
+          <a href="#">Checkout</a>
+        </div>
+
+        <div class="foot-list">
+          <b>Service</b>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Delivery Information</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+
+        <div>
+          <h3 class="mb-5 text-[15px] font-bold">Subscribe</h3>
+          <p class="mb-5 max-w-[310px] text-[14px] leading-[1.45] text-white/90">
+            Enter your email below to be the first to know about new collections and product launches.
+          </p>
+          <form class="email-form" @submit.prevent="subscribed = true">
+            <span>@</span>
+            <input type="email" required placeholder="Your Email">
+            <button type="submit">&rarr;</button>
+          </form>
+          <p x-cloak x-show="subscribed" class="mt-3 text-[13px] text-white/80">Thank you for subscribing.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="pay-cards">
+          <span>VISA</span><span>MC</span><span>G Pay</span><span>AMEX</span><span>P</span>
+        </div>
+        <p>&copy;2023 Krist All Rights are reserved</p>
+        <div class="socials">
+          <a href="#">f</a>
+          <a href="#">ig</a>
+          <a href="#">tw</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
